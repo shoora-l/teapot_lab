@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: teapot
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: teapot-lab
+  namespace: teapot
+  labels:
+    app: teapot-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: teapot-lab
+  template:
+    metadata:
+      labels:
+        app: teapot-lab
+    spec:
+      containers:
+        - name: teapot
+          image: ghcr.io/mccutchen/go-httpbin:2.24.0
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /status/200
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /status/200
+              port: http
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: teapot-lab
+  namespace: teapot
+  annotations:
+    cloud.google.com/neg: |
+      {
+        "exposed_ports": {
+          "80": {
+            "name": "neg-teapot-lab"
+          }
+        }
+      }
+spec:
+  type: ClusterIP
+  selector:
+    app: teapot-lab
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http
+
