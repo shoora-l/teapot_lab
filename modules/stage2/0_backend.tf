@@ -8,7 +8,7 @@ resource "google_compute_region_health_check" "teapot" {
   region = var.region
 
   http_health_check {
-    port         = 8080
+    port         = 80
     request_path = "/status/200"
   }
 }

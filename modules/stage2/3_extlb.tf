@@ -30,10 +30,12 @@ resource "google_compute_region_url_map" "external" {
       priority = 1
       service  = google_compute_region_backend_service.psc_teapot.id
 
+
       match_rules {
-        prefix_match = "*"
+        regex_match = "/.*"
       }
 
+      
       route_action {
         url_rewrite {
           path_prefix_rewrite  = "/status/418"
