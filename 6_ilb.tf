@@ -2,7 +2,7 @@ resource "google_compute_address" "internal_lb" {
   name         = "${var.service_name}-internal-lb-ip"
   region       = var.region
   address_type = "INTERNAL"
-  subnetwork   = var.lb_subnetwork_id
+  subnetwork   = google_compute_subnetwork.gke.id
 }
 
 resource "google_compute_region_url_map" "internal_lb" {
@@ -16,7 +16,7 @@ resource "google_compute_region_target_https_proxy" "internal_lb" {
   region  = var.region
   url_map = google_compute_region_url_map.internal_lb.id
   certificate_manager_certificates = [
-    var.lb_certificate_id
+    google_certificate_manager_certificate.teapot_local.id
   ]
 }
 
@@ -27,8 +27,8 @@ resource "google_compute_forwarding_rule" "internal_lb" {
   ip_protocol           = "TCP"
   port_range                 = "443"
 
-  network    = var.producer_vpc_id
-  subnetwork = var.lb_subnetwork_id
+  network    = google_compute_network.producer.id
+  subnetwork = google_compute_subnetwork.gke.id
   ip_address = google_compute_address.internal_lb.id
   target     = google_compute_region_target_https_proxy.internal_lb.id
 
@@ -39,6 +39,6 @@ resource "google_compute_service_attachment" "psc_ilb_service_attachment" {
   region                = var.region
   connection_preference = "ACCEPT_AUTOMATIC"
   enable_proxy_protocol = false
-  nat_subnets           = [var.psc_nat_subnet]
+  nat_subnets           = [google_compute_subnetwork.psc_nat.name]
   target_service        = google_compute_forwarding_rule.internal_lb.id
 }

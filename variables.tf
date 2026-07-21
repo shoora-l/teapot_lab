@@ -22,3 +22,4 @@ variable "project_id" {
 variable "zone" {
   type = string
 }
+

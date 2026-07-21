@@ -1,0 +1,16 @@
+{{- if .Values.curlTest.enabled }}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: curl-test
+  namespace: {{ .Release.Namespace }}
+spec:
+  containers:
+    - name: curl
+      image: {{ .Values.curlTest.image }}
+      command:
+        - sh
+        - -c
+        - sleep 365d
+  restartPolicy: Never
+{{- end }}

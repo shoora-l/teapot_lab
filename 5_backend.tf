@@ -1,6 +1,7 @@
 data "google_compute_network_endpoint_group" "teapot" {
-  name = var.neg_name
+  name = "neg-teapot-lab"
   zone = var.zone
+  depends_on = [ helm_release.teapot ]
 }
 
 resource "google_compute_region_health_check" "teapot" {

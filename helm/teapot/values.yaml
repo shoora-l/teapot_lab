@@ -1,0 +1,14 @@
+name: teapot-lab
+
+image:
+  repository: ghcr.io/mccutchen/go-httpbin
+  tag: 2.24.0
+
+replicas: 1
+
+neg:
+  name: neg-teapot-lab
+
+curlTest:
+  enabled: true
+  image: curlimages/curl:8.16.0

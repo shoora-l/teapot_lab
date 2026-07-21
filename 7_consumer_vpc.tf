@@ -13,7 +13,7 @@ resource "google_compute_subnetwork" "consumer" {
   ip_cidr_range = "10.60.0.0/24"
 }
 
-resource "google_compute_subnetwork" "proxy_only" {
+resource "google_compute_subnetwork" "external_proxy_only" {
   name          = "${var.service_name}-external-proxy-only"
   region        = var.region
   network       = google_compute_network.consumer.id

@@ -51,7 +51,7 @@ resource "google_compute_region_target_https_proxy" "external" {
   url_map = google_compute_region_url_map.external.id
 
   certificate_manager_certificates = [
-    var.lb_certificate_id
+    google_certificate_manager_certificate.teapot_local.id
   ]
   
 }

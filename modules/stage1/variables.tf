@@ -13,3 +13,7 @@ variable "domain" {
 variable "zone" {
   type = string
 }
+
+variable "neg_name" {
+  
+}
